@@ -75,6 +75,8 @@ flowchart TB
   - 73 张真实热敏小票实测手机尾号纯本地命中率 **95.9%**（单张 `~0.8–1.1s`），仅 ~4% 极模糊样本自动回退 VLM 兜底。
 - **闭环对正抓取**：命中后自动旋转对正并贴近桌沿 `0.30m`，联动 6-DOF 机械臂稳定抓起交付。
 
+[📖 架构与算法详解 →](./projects/aetherbot-brain.md)
+
 </td>
 <td width="50%" valign="top">
 
@@ -83,6 +85,8 @@ flowchart TB
 - **密集水瓶防撞策略**：前排遮挡惩罚 + 中轴/右外侧优先选瓶，采用瓶颈高位抓点 + `52mm` 瘦身夹爪开度 + `13cm` 垂直抬升，避免扫倒邻瓶。
 
 <img src="assets/transparent_bottle_sam2.png" alt="Grounded-SAM2 Zero-Shot Transparent Water Bottle Detection" width="100%" />
+
+[📖 透明物体抓取详解 →](./projects/aetherbot-grasp.md)
 
 </td>
 </tr>
@@ -93,12 +97,16 @@ flowchart TB
 - **实时 Costmap 门洞监测**：导航过程中以 `1Hz` 直接采样 ROS2 `OccupancyGrid` 门框矩形内约 70 个栅格，计算最大连续可通行净宽 `max_free_gap_m`，在 Nav2 盲目绕路前提前精准拦截。
 - **分级协助 + 自动续航**：先停门前等待位 → 优先派单空闲 `open_door` 队友（如 R1 管家）→ 降级 TTS 语音 + 控制台提醒人工开门 → 雷达连续 `1.5s` 确认门洞畅通后自动恢复原终点导航。
 
+[📖 门控导航原理详解 →](./projects/aetherbot-nav.md)
+
 </td>
 <td width="50%" valign="top">
 
 ### 🦾 4. 双臂人形平台接入 (`Unitree R1-A7-D`)
 - **实时底层控制**：原生 CycloneDDS 接入 `/cmd_vel` 与 `50Hz` `/lowcmd`（Unitree CRC32 + 余弦平滑插值保持回路），覆盖轮式底盘、升降柱、双 7-DOF 机械臂与夹爪。
 - **运动学与交互**：基于官方 URDF 实现纯 NumPy 7-DOF 阻尼最小二乘 IK/FK 与手眼一致性校验；自研低延迟多播 RTP/H.264 头部相机流 + Web 交互式 SVG 关节映射测试台。
+
+[📖 双臂适配与远程网关详解 →](./projects/aetherbot-gateway.md)
 
 </td>
 </tr>
@@ -108,12 +116,12 @@ flowchart TB
 
 ## 📂 AetherBot Repository Ecosystem · 仓库矩阵
 
-| Repository | Visibility | Stack | Description |
+| Project | Architecture & Deep Dive | Stack | Highlights |
 | --- | :---: | --- | --- |
-| **`dijiarong/robot-brain`** | Private | Python · FastAPI · ROS 2 · ONNX | 多机具身大脑、语义门控导航、空间记忆与混合 OCR、Web 测试台 |
-| **`dijiarong/robot-grasp`** | Private | Python · PyTorch · CUDA · SAM2 | Grounded-SAM2 开集检测、透明水瓶/软袋 6-DOF 抓取与状态机桥接 |
-| **`dijiarong/robot-gateway`** | Private | Go · WebRTC · TURN/STUN | 低延迟音视频流传输、远程信令网关与云端控制台 |
-| **`dijiarong/robot-nav`** | Private | ROS 2 · Nav2 · FAST-LIO · MapStack | 3D 建图定位、语义空间导航栈、多楼层地图管理与语音 TTS |
+| **🧠 AetherBot Brain** (`robot-brain`) | [📖 查看技术详解 →](./projects/aetherbot-brain.md) | Python · FastAPI · ROS 2 · ONNX | 多机大脑、空间记忆最小停靠、PP-OCRv6 混合核单、R1 50Hz 控制 |
+| **🦾 AetherBot Grasp** (`robot-grasp`) | [📖 查看技术详解 →](./projects/aetherbot-grasp.md) | Python · PyTorch · CUDA · SAM2 | Grounded-SAM2 开集检测、透明水瓶 & 软袋 6-DOF 抓取 |
+| **🗺️ AetherBot Nav** (`robot-nav`) | [📖 查看技术详解 →](./projects/aetherbot-nav.md) | ROS 2 · Nav2 · FAST-LIO · MapStack | 3D 建图定位、1Hz Costmap 语义门控续航（`DoorAssist`）、机载 TTS |
+| **🌐 AetherBot Gateway** (`robot-gateway`) | [📖 查看技术详解 →](./projects/aetherbot-gateway.md) | Go · WebRTC · TURN/STUN | 公网低延迟 WebRTC 图传、远程信令网关与安全遥控 |
 
 ---
 
