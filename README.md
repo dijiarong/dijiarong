@@ -35,10 +35,10 @@ flowchart TB
     end
 
     subgraph Brain["多机具身大脑 (AetherBot Brain)"]
-        Planner["Agent 编排 & 任务状态机"]
+        Planner["长程稳态任务引擎 & 安全护栏<br/>(Checkpoint · 定时调度 · 断点自愈)"]
+        Team["多机团队协同 & 智能家居联动<br/>(跨机派单 · Home Assistant / IoT)"]
         DoorNav["语义导航 + DoorAssist<br/>(1Hz Costmap 门洞净宽监测)"]
-        Spatial["空间记忆 ShelfBagMemory<br/>(1D 最小停靠区间覆盖规划)"]
-        EdgeOCR["端侧混合核单<br/>(RapidOCR PP-OCRv6 + VLM 兜底)"]
+        Spatial["空间记忆 & 端侧混合核单<br/>(ShelfBagMemory · PP-OCRv6 + VLM)"]
     end
 
     subgraph Grasp["开集视觉抓取引擎 (AetherBot Grasp)"]
@@ -54,7 +54,8 @@ flowchart TB
 
     Console <--> RTC <--> Brain
     Planner --> DoorNav --> AS2
-    Planner --> Spatial --> EdgeOCR
+    Planner --> Team
+    Planner --> Spatial
     Planner --> Grasp
     GSAM --> Bottle --> IK --> AS2
     Brain --> R1
@@ -107,6 +108,26 @@ flowchart TB
 - **运动学与交互**：基于官方 URDF 实现纯 NumPy 7-DOF 阻尼最小二乘 IK/FK 与手眼一致性校验；自研低延迟多播 RTP/H.264 头部相机流 + Web 交互式 SVG 关节映射测试台。
 
 [📖 双臂适配与远程网关详解 →](./projects/aetherbot-gateway.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🤝 5. 多机团队协同 & 智能家居联动
+- **异构机器人组队协同**：支持多台不同形态机器人（如四足 AS2 + 轮式双臂 R1）通过 Team 快照实时共享在线状态、位置与能力清单，自动完成跨机任务委派（如 AS2 导航遇门自动呼叫空闲 R1 队友协助开门）。
+- **物理世界 × 数字家居联动**：集成 **Home Assistant** 与局域网 IoT 协议，实现自然语言统一控制灯光、空调、窗帘、电视/智慧屏等设备，将机器人移动操作与全屋智能场景无缝打通。
+
+[📖 团队协同与家居联动详解 →](./projects/aetherbot-brain.md#25-多机器人团队协同与智能家居联动)
+
+</td>
+<td width="50%" valign="top">
+
+### ⏳ 6. 长程稳态任务引擎 & 证据闭环
+- **持久化长任务与定时调度**：基于 SQLite WAL 持久化任务状态、执行计划修订（`PlanRevisions`）、检查点与周期/定时触发器，支持跨分钟级多步复合任务与异常断点自愈。
+- **确定性安全护栏与证据收据**：所有物理动作经过控制门锁、急停许可与资源租约校验，每步动作按三态（`VERIFIED / NO_EFFECT / FAILED`）留存执行收据与现场视觉证据，绝不盲目幻觉回报。
+
+[📖 长程任务引擎详解 →](./projects/aetherbot-brain.md#24-长程稳态任务引擎与断点自愈)
 
 </td>
 </tr>
