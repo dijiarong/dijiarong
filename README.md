@@ -1,4 +1,4 @@
-# Hi, I'm Dijiarong 👋
+# Hi, I'm Dijiarong 👋 · Creator of **AetherBot**
 
 **Embodied AI & Mobile Manipulation Engineer** — building end-to-end autonomous robot systems spanning multi-platform motion control, semantic navigation, open-vocabulary visual grasping, and edge VLM/OCR reasoning.
 
@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart LR
-    UI["Web Console / Voice / Testbench"] --> Brain["Robot-Brain (Multi-Device Agent & Orchestrator)"]
+    UI["Web Console / Voice / Testbench"] --> Brain["AetherBot Brain (Multi-Device Agent & Orchestrator)"]
     Brain --> Nav["Semantic Nav2 + DoorAssist<br/>(Live Costmap Portal Monitor)"]
     Brain --> Vision["Edge Perception<br/>(PP-OCRv6 + VLM Fallback / Spatial Memory)"]
     Brain --> Grasp["Open-Vocab 6-DOF Grasp<br/>(Grounded-SAM2 + Cartesian IK)"]
