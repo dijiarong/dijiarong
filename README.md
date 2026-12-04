@@ -113,6 +113,7 @@ flowchart TB
 | **`dijiarong/robot-brain`** | Private | Python · FastAPI · ROS 2 · ONNX | 多机具身大脑、语义门控导航、空间记忆与混合 OCR、Web 测试台 |
 | **`dijiarong/robot-grasp`** | Private | Python · PyTorch · CUDA · SAM2 | Grounded-SAM2 开集检测、透明水瓶/软袋 6-DOF 抓取与状态机桥接 |
 | **`dijiarong/robot-gateway`** | Private | Go · WebRTC · TURN/STUN | 低延迟音视频流传输、远程信令网关与云端控制台 |
+| **`dijiarong/robot-nav`** | Private | ROS 2 · Nav2 · FAST-LIO · MapStack | 3D 建图定位、语义空间导航栈、多楼层地图管理与语音 TTS |
 
 ---
 
