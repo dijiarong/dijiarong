@@ -1,55 +1,121 @@
-# Hi, I'm Dijiarong 👋 · Creator of **AetherBot**
+<div align="center">
 
-**Embodied AI & Mobile Manipulation Engineer** — building end-to-end autonomous robot systems spanning multi-platform motion control, semantic navigation, open-vocabulary visual grasping, and edge VLM/OCR reasoning.
+<img src="assets/hero.svg" alt="AetherBot — Embodied AI & Mobile Manipulation by Dijiarong" width="100%" />
+
+<p>
+  <img src="https://img.shields.io/badge/ROS_2-Humble-22314E?style=for-the-badge&logo=ros&logoColor=white" />
+  <img src="https://img.shields.io/badge/NVIDIA-Jetson_Thor-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Go-1.24-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
+  <img src="https://img.shields.io/badge/PyTorch-CUDA-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
+  <img src="https://img.shields.io/badge/WebRTC-RealTime-333333?style=for-the-badge&logo=webrtc&logoColor=white" />
+</p>
+
+</div>
 
 ---
 
-## 🤖 System Architecture
+## 🧠 What I Build · 我在做什么
+
+我专注于 **具身智能（Embodied AI）与移动操作（Mobile Manipulation）** 的全栈落地——从自然语言指令理解、自主跨房间导航，到端侧视觉感知与真实机械臂 6-DOF/7-DOF 抓取交付，让机器人在真实非结构化室内环境中稳定闭环完成任务。
+
+目前围绕个人项目体系 **AetherBot**，已完成 **两套异构真实硬件平台** 的统一大脑接入与实机闭环：
+- **四足 + 6-DOF 机械臂平台（Unitree AS2 + Piper-L + D455/D435i）**：语义门控导航、多外卖袋自动核单抓取、茶水间透明矿泉水抓取与递送。
+- **轮式双臂人形平台（Unitree R1-A7-D）**：CycloneDDS 50Hz 上肢力位控制、URDF 7-DOF 逆运动学与手眼标定、低延迟 H.264 视觉流与 Web 实时操控台。
+
+---
+
+## 🏗️ Full-Stack Architecture · 系统架构
 
 ```mermaid
-flowchart LR
-    UI["Web Console / Voice / Testbench"] --> Brain["AetherBot Brain (Multi-Device Agent & Orchestrator)"]
-    Brain --> Nav["Semantic Nav2 + DoorAssist<br/>(Live Costmap Portal Monitor)"]
-    Brain --> Vision["Edge Perception<br/>(PP-OCRv6 + VLM Fallback / Spatial Memory)"]
-    Brain --> Grasp["Open-Vocab 6-DOF Grasp<br/>(Grounded-SAM2 + Cartesian IK)"]
-    Nav --> HW1["Quadruped + 6-DOF Arm<br/>(Unitree AS2 + Piper)"]
-    Grasp --> HW1
-    Brain --> HW2["Wheeled Dual-Arm Robot<br/>(Unitree R1-A7-D · 50Hz CycloneDDS)"]
+flowchart TB
+    subgraph Interaction["交互与远程接入 (AetherBot Gateway)"]
+        Console["Web 控制台 / 语音指令 / 功能测试台"]
+        RTC["WebRTC 音视频流 & 远程信令网关 (Go)"]
+    end
+
+    subgraph Brain["多机具身大脑 (AetherBot Brain)"]
+        Planner["Agent 编排 & 任务状态机"]
+        DoorNav["语义导航 + DoorAssist<br/>(1Hz Costmap 门洞净宽监测)"]
+        Spatial["空间记忆 ShelfBagMemory<br/>(1D 最小停靠区间覆盖规划)"]
+        EdgeOCR["端侧混合核单<br/>(RapidOCR PP-OCRv6 + VLM 兜底)"]
+    end
+
+    subgraph Grasp["开集视觉抓取引擎 (AetherBot Grasp)"]
+        GSAM["Grounded-SAM2 开集检测分割"]
+        Bottle["透明水瓶深度过滤 & 密集前排选瓶"]
+        IK["Piper 6-DOF 笛卡尔 IK & MOVE-J 规划"]
+    end
+
+    subgraph Hardware["异构真机平台"]
+        AS2["Unitree AS2 四足 + Piper 机械臂<br/>(Jetson AGX Thor)"]
+        R1["Unitree R1-A7-D 轮式双臂<br/>(50Hz CycloneDDS · 7-DOF IK)"]
+    end
+
+    Console <--> RTC <--> Brain
+    Planner --> DoorNav --> AS2
+    Planner --> Spatial --> EdgeOCR
+    Planner --> Grasp
+    GSAM --> Bottle --> IK --> AS2
+    Brain --> R1
 ```
 
 ---
 
-## ✨ Highlighted Engineering Work
+## 🚀 Core Capabilities & Real-World Benchmarks · 核心能力与实测指标
 
-### 1. Autonomous Takeaway Shelf Inspection & Grasping
-- **Spatial Memory & Minimum-Stop Planning**: Map-frame multi-bag tracking (`ShelfBagMemory`) with 1D interval-cover stop planning (reduces 5-bag shelf sweeps from 3 stops to 2, and 3-bag shelves to 1 stop).
-- **Hybrid Local OCR + VLM Verification**: On-device **RapidOCR (PP-OCRv6)** with horizontal box stitching & center-priority anti-cross-bag filtering (**95.9%** local phone-tail hit rate on real thermal receipts, ~0.8s/bag) with automatic VLM fallback.
-- **Closed-Loop Alignment & Grasp**: Bearing-aligned base approach + wrist D435i closeup inspection + Grounded-SAM2 & 6-DOF Piper MOVE-J grasp.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### 2. Transparent Water-Bottle Mobile Manipulation
-- **Open-Vocabulary Detection on Transparent Objects**: Zero-shot **Grounded-SAM2** bottle segmentation (`IoU ~0.97`) with opaque cap/label front-surface depth filtering to overcome RealSense depth holes on clear PET bottles.
-- **Cluster-Safe Picking**: Front-row occlusion-aware ranking + upper-neck slim-jaw grasp (`52mm` opening, `13cm` vertical lift) to extract single bottles from tightly packed clusters without toppling neighbors.
+### 📦 1. 多外卖袋空间记忆 + 混合核单抓取
+- **最小停靠规划**：基于地图坐标系构建 `ShelfBagMemory`，用 1D 区间覆盖算法提前算出最优停靠站（3 袋 1 站、5 袋 2 站），支持三视角广域扫视与跨视角自动去重。
+- **端侧 PP-OCRv6 + VLM 混合核单**：
+  - 同行折痕断框自动拼接 + 画面中心优先防串袋；
+  - 73 张真实热敏小票实测手机尾号纯本地命中率 **95.9%**（单张 `~0.8–1.1s`），仅 ~4% 极模糊样本自动回退 VLM 兜底。
+- **闭环对正抓取**：命中后自动旋转对正并贴近桌沿 `0.30m`，联动 6-DOF 机械臂稳定抓起交付。
 
-### 3. Semantic Door-Passing Navigation (`DoorAssist`)
-- **Live Costmap Portal Monitoring**: Samples ~70 occupancy cells across configured doorway portals at 1 Hz to measure continuous passable gap (`max_free_gap_m`), intercepting Nav2 before blind detours.
-- **Tiered Assistance & Auto-Resume**: Delegates to an idle `open_door`-capable teammate first, falls back to TTS + console notification, and auto-resumes original navigation as soon as LiDAR/costmap confirms the doorway stays clear.
+</td>
+<td width="50%" valign="top">
 
-### 4. Dual-Arm Humanoid Integration (Unitree R1-A7-D)
-- **Real-Time Control**: Native CycloneDDS `/cmd_vel` + 50Hz `/lowcmd` upper-body cosine-ramp hold loop with Unitree CRC32, lift control, and interactive SVG joint map.
-- **Kinematics & Vision**: Pure-NumPy 7-DOF damped-least-squares IK/FK from URDF, eye-in-hand calibration, and low-latency multicast RTP/H.264 head camera pipeline.
+### 💧 2. 透明水瓶开集检测与密集防撞抓取
+- **透明物体深度空洞克服**：复用 Thor GPU 常驻 **Grounded-SAM2** 零样本检出透明 PET 水瓶（前排掩码精度 `IoU = 0.969`，单帧 `1.02s`），优先采样不透明白色瓶盖与标签区深度 + 瓶身半径反推轴心。
+- **密集水瓶防撞策略**：前排遮挡惩罚 + 中轴/右外侧优先选瓶，采用瓶颈高位抓点 + `52mm` 瘦身夹爪开度 + `13cm` 垂直抬升，避免扫倒邻瓶。
+
+<img src="assets/transparent_bottle_sam2.png" alt="Grounded-SAM2 Zero-Shot Transparent Water Bottle Detection" width="100%" />
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🚪 3. 语义门控自主续航导航 (`DoorAssist`)
+- **实时 Costmap 门洞监测**：导航过程中以 `1Hz` 直接采样 ROS2 `OccupancyGrid` 门框矩形内约 70 个栅格，计算最大连续可通行净宽 `max_free_gap_m`，在 Nav2 盲目绕路前提前精准拦截。
+- **分级协助 + 自动续航**：先停门前等待位 → 优先派单空闲 `open_door` 队友（如 R1 管家）→ 降级 TTS 语音 + 控制台提醒人工开门 → 雷达连续 `1.5s` 确认门洞畅通后自动恢复原终点导航。
+
+</td>
+<td width="50%" valign="top">
+
+### 🦾 4. 双臂人形平台接入 (`Unitree R1-A7-D`)
+- **实时底层控制**：原生 CycloneDDS 接入 `/cmd_vel` 与 `50Hz` `/lowcmd`（Unitree CRC32 + 余弦平滑插值保持回路），覆盖轮式底盘、升降柱、双 7-DOF 机械臂与夹爪。
+- **运动学与交互**：基于官方 URDF 实现纯 NumPy 7-DOF 阻尼最小二乘 IK/FK 与手眼一致性校验；自研低延迟多播 RTP/H.264 头部相机流 + Web 交互式 SVG 关节映射测试台。
+
+</td>
+</tr>
+</table>
 
 ---
 
-## 🛠️ Tech Stack
+## 📂 AetherBot Repository Ecosystem · 仓库矩阵
 
-- **Robotics & Middleware**: ROS 2 (Humble), Nav2, CycloneDDS, MoveIt / Custom Cartesian IK, RealSense D435i / D455
-- **AI & Vision**: GroundingDINO, SAM2, FoundationPose, RapidOCR (PP-OCRv6 / ONNX Runtime), Multimodal VLMs
-- **Systems & Web**: Python, FastAPI, Asyncio, Docker, NVIDIA Jetson Thor (ARM64 / CUDA), WebRTC / MJPEG
+| Repository | Visibility | Stack | Description |
+| --- | :---: | --- | --- |
+| **`dijiarong/robot-brain`** | Private | Python · FastAPI · ROS 2 · ONNX | 多机具身大脑、语义门控导航、空间记忆与混合 OCR、Web 测试台 |
+| **`dijiarong/robot-grasp`** | Private | Python · PyTorch · CUDA · SAM2 | Grounded-SAM2 开集检测、透明水瓶/软袋 6-DOF 抓取与状态机桥接 |
+| **`dijiarong/robot-gateway`** | Private | Go · WebRTC · TURN/STUN | 低延迟音视频流传输、远程信令网关与云端控制台 |
 
 ---
 
-## 📦 Core Repositories
-
-- `dijiarong/robot-brain` *(Private)* — Multi-device autonomous agent, semantic navigation, OCR/VLM workflows, and live testbench.
-- `dijiarong/robot-grasp` *(Private)* — Grounded-SAM2 open-vocabulary bag & water-bottle grasping runtime.
-- `dijiarong/robot-gateway` *(Private)* — Remote WebRTC signaling, telemetry gateway, and cloud console.
+<div align="center">
+  <sub>📫 Contact: <a href="mailto:dijiarong@163.com">dijiarong@163.com</a> · Built with passion for real-world robotics.</sub>
+</div>

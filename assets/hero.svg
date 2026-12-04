@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0D1526"/>
+      <stop offset="100%" stop-color="#09131F"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="20%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glow2)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="17" fill="none" stroke="url(#accent)" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Left label pill -->
+  <rect x="56" y="44" width="295" height="30" rx="15" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55"/>
+  <circle cx="76" cy="59" r="5" fill="#34D399"/>
+  <text x="92" y="64" fill="#BAE6FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">EMBODIED AI · MOBILE MANIPULATION</text>
+
+  <!-- Main Title -->
+  <text x="56" y="132" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1">AetherBot</text>
+  <text x="330" y="132" fill="url(#accent)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">by Dijiarong</text>
+
+  <!-- Subtitle -->
+  <text x="56" y="176" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20">From Natural Language to Real-World Physical Action — Multi-Robot Brain, Vision &amp; 6-DOF Manipulation</text>
+  <text x="56" y="206" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="16">覆盖四足+机械臂 / 轮式双臂人形的全栈具身智能系统 · 语义导航门控 · 端侧视觉核单 · 开集6D抓取</text>
+
+  <!-- Bottom metric pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+    <rect x="56" y="238" width="210" height="44" rx="10" fill="#0F172A" stroke="#334155"/>
+    <text x="72" y="257" fill="#38BDF8" font-weight="700">95.9% Local OCR</text>
+    <text x="72" y="273" fill="#94A3B8" font-size="11">PP-OCRv6 + VLM Fallback</text>
+
+    <rect x="282" y="238" width="220" height="44" rx="10" fill="#0F172A" stroke="#334155"/>
+    <text x="298" y="257" fill="#34D399" font-weight="700">0.97 SAM2 IoU</text>
+    <text x="298" y="273" fill="#94A3B8" font-size="11">Transparent Bottle &amp; Bag</text>
+
+    <rect x="518" y="238" width="215" height="44" rx="10" fill="#0F172A" stroke="#334155"/>
+    <text x="534" y="257" fill="#A78BFA" font-weight="700">50Hz Dual-Arm</text>
+    <text x="534" y="273" fill="#94A3B8" font-size="11">7-DOF IK + CycloneDDS</text>
+
+    <rect x="749" y="238" width="225" height="44" rx="10" fill="#0F172A" stroke="#334155"/>
+    <text x="765" y="257" fill="#FBBF24" font-weight="700">1Hz DoorAssist</text>
+    <text x="765" y="273" fill="#94A3B8" font-size="11">Live Costmap Portal Nav</text>
+  </g>
+</svg>
