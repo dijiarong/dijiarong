@@ -140,8 +140,9 @@
 | **Real-World Demos** | MP4 · GIF · Telemetry | 实机一镜到底递物视频、透明水瓶实测与多场景验证 | [实机演示专区 →](./projects/real-world-demos.md) |
 | **AetherBot Brain** (`robot-brain`) | Python · FastAPI · ROS 2 · ONNX | 确定性任务引擎、空间记忆、PP-OCRv6 混合核单、R1 50Hz 控制 | [技术详解 →](./projects/aetherbot-brain.md) |
 | **AetherBot Grasp** (`robot-grasp`) | Python · PyTorch · CUDA · SAM2 | 常驻解耦视觉、Grounded-SAM2、透明水瓶/软袋/充电器 6-DOF 抓放 | [技术详解 →](./projects/aetherbot-grasp.md) |
-| **AetherBot Nav** (`robot-nav`) | ROS 2 · Nav2 · Super-LIO · MapStack | 3D 建图重定位、1Hz Costmap 门控续航（`DoorAssist`）、机载 TTS | [技术详解 →](./projects/aetherbot-nav.md) |
+| **AetherBot Nav** (`robot-nav`) | ROS 2 · Nav2 · Super-LIO · MapStack | 3D 建图重定位（单仓集成 NavStack + SpatialMind + TTS）、1Hz 门控续航（`DoorAssist`） | [技术详解 →](./projects/aetherbot-nav.md) |
 | **AetherBot Gateway** (`robot-gateway`) | Go · WebRTC · TURN / STUN | 公网低延迟 WebRTC 图传、远程信令网关与安全遥控 | [技术详解 →](./projects/aetherbot-gateway.md) |
+| **AetherBot App** (`robot-app`) | Kotlin · Jetpack Compose · WebRTC | 原生移动端交互客户端、任务问答与通知收件箱、横屏双摇杆现场遥控 | 私有仓库 |
 
 ---
 
