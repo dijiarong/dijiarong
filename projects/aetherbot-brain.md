@@ -44,10 +44,10 @@ flowchart LR
 
 ---
 
-### 2.4 长程稳态任务引擎与断点自愈
-- **持久化执行框架**：把复杂指令拆解为可持久化、可观测的多步执行图（`missions / plans / executions / effects / receipts`），落盘至 SQLite WAL，支持跨数分钟的长程复合任务（如「去茶水间取水 → 过门 → 送到办公室 → 打开客厅空调并语音汇报」）。
-- **定时与周期调度**：内置 `scheduled_tasks` 与 `interval_jobs` 调度器，支持预约定时巡检、周期巡逻与状态触发型后台任务。
-- **幂等验证与安全门控**：每个物理副作用（运动、抓取、IoT 开关）必须经过控制门锁、急停状态与资源租约检查；执行后严格按证据核验结果，出现瞬时异常可自动重规划恢复，重启后也能准确感知夹爪是否仍持物并走安全恢复流程。
+### 2.4 四层可控长程任务引擎（`MissionEngine`）与断点自愈
+- **确定性状态机默认接管**：LLM 仅在入口将自然语言解析为结构化 `MissionSpec`（支持取水 `fetch`、外卖核单 `takeaway`、指定人跨房递物 `deliver`、跨楼层乘梯 `cross_floor_takeaway` 等，自动提取品牌/手机尾号/前三位/收件人，同时对观察汇报与家居复合句精确放行给通用 Agent 循环）；后续全程由确定性 `MissionEngine` 驱动节点流转，SQLite WAL 持久化检查点。
+- **统一原子技能库 = 主任务与测试台唯一入口**：收拢为 8 个标准闭环 Skill（`NavToPose`、`OpenDoor`、`ApproachSurface`、`PickObject`、`LocatePerson`、`Handover`、`PressButton`、`RideElevator`），统一返回 `OK | RETRYABLE | FALLBACK_HUMAN | ABORT`；`/testbench` 测试台代码瘦身 60%+，与主任务共用完全一致的物理执行入口。
+- **薄硬安全红线 + 节点级局部自愈**：严守 4 条物理红线（E-STOP、未确认空爪禁止开门/二次抓取、无 `MapPose` 禁止盲走、未确认门开禁止直行穿门）；遇到瞬态定位闪断、深度有效点偏低或暂态导航拒收时仅在当前节点局部重试/降级请人协助，完成后原断点无缝续跑，并同步输出实时任务 Trace 与双目录屏 HUD。
 
 ### 2.5 多机器人团队协同与智能家居联动
 - **异构多机 Team 协同**：
