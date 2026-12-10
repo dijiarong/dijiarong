@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="100%" height="340">
+  <defs>
+    <linearGradient id="abg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1628"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="340" rx="16" fill="url(#abg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Column headers -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1">
+    <text x="40" y="34" fill="#38BDF8">01 · INTERACTION &amp; GATEWAY</text>
+    <text x="318" y="34" fill="#34D399">02 · AETHERBOT BRAIN (ORCHESTRATION)</text>
+    <text x="678" y="34" fill="#A5B4FC">03 · SKILLS &amp; PERCEPTION</text>
+    <text x="954" y="34" fill="#FCD34D">04 · REAL HARDWARE</text>
+  </g>
+
+  <!-- Col 1: Gateway -->
+  <rect x="32" y="48" width="236" height="264" rx="12" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Segoe UI, sans-serif">
+    <rect x="48" y="68" width="204" height="66" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="62" y="94" fill="#F1F5F9" font-size="13.5" font-weight="700">Web Console &amp; Voice</text>
+    <text x="62" y="116" fill="#94A3B8" font-size="11.5">自然语言指令 · 任务状态机 · 录屏</text>
+
+    <rect x="48" y="148" width="204" height="66" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="62" y="174" fill="#F1F5F9" font-size="13.5" font-weight="700">AetherBot Gateway (Go)</text>
+    <text x="62" y="196" fill="#94A3B8" font-size="11.5">WebRTC 低延迟图传 · 远程信令</text>
+
+    <rect x="48" y="228" width="204" height="66" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="62" y="254" fill="#F1F5F9" font-size="13.5" font-weight="700">Safety &amp; Teleop</text>
+    <text x="62" y="276" fill="#94A3B8" font-size="11.5">急停门禁 · 控制权租约 · 人工接管</text>
+  </g>
+
+  <!-- Col 2: Brain -->
+  <rect x="310" y="48" width="318" height="264" rx="12" fill="#0F172A" stroke="#14532D" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Segoe UI, sans-serif">
+    <rect x="326" y="68" width="286" height="54" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="340" y="91" fill="#F1F5F9" font-size="13.5" font-weight="700">MissionEngine &amp; Agent Loop</text>
+    <text x="340" y="110" fill="#94A3B8" font-size="11.5">确定性节点图 · SQLite Checkpoint · 局部自愈</text>
+
+    <rect x="326" y="132" width="286" height="54" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="340" y="155" fill="#F1F5F9" font-size="13.5" font-weight="700">Spatial Memory &amp; Hybrid OCR</text>
+    <text x="340" y="174" fill="#94A3B8" font-size="11.5">ShelfBagMemory · PP-OCRv6 (95.9%) + VLM</text>
+
+    <rect x="326" y="196" width="286" height="54" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="340" y="219" fill="#F1F5F9" font-size="13.5" font-weight="700">Team Collaboration &amp; Smart Home</text>
+    <text x="340" y="238" fill="#94A3B8" font-size="11.5">异构多机派单协作 · Home Assistant IoT 联动</text>
+
+    <rect x="326" y="260" width="286" height="36" rx="8" fill="#0B221D" stroke="#065F46"/>
+    <text x="340" y="283" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">VERIFIED / NO_EFFECT / FAILED Receipts</text>
+  </g>
+
+  <!-- Col 3: Skills & Perception -->
+  <rect x="670" y="48" width="236" height="264" rx="12" fill="#0F172A" stroke="#312E81" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Segoe UI, sans-serif">
+    <rect x="686" y="68" width="204" height="66" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="700" y="94" fill="#F1F5F9" font-size="13.5" font-weight="700">AetherBot Grasp</text>
+    <text x="700" y="116" fill="#94A3B8" font-size="11.5">Grounded-SAM2 · 自适应点云抓取</text>
+
+    <rect x="686" y="148" width="204" height="66" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="700" y="174" fill="#F1F5F9" font-size="13.5" font-weight="700">AetherBot Nav</text>
+    <text x="700" y="196" fill="#94A3B8" font-size="11.5">FAST-LIO · Nav2 · 1Hz DoorAssist</text>
+
+    <rect x="686" y="228" width="204" height="66" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="700" y="254" fill="#F1F5F9" font-size="13.5" font-weight="700">Face &amp; Palm Handover</text>
+    <text x="700" y="276" fill="#94A3B8" font-size="11.5">身份核验 · 自适应俯仰掌心递交</text>
+  </g>
+
+  <!-- Col 4: Hardware -->
+  <rect x="946" y="48" width="222" height="264" rx="12" fill="#0F172A" stroke="#78350F" stroke-width="1.2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Segoe UI, sans-serif">
+    <rect x="962" y="68" width="190" height="106" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="976" y="94" fill="#FDE68A" font-size="13.5" font-weight="700">Unitree AS2 + Piper-L</text>
+    <text x="976" y="116" fill="#CBD5E1" font-size="11.5">Jetson AGX Thor · ROS 2</text>
+    <text x="976" y="136" fill="#94A3B8" font-size="11">6-DOF Arm · D455 + D435i</text>
+    <text x="976" y="156" fill="#94A3B8" font-size="11">100Hz Joint / CAN Control</text>
+
+    <rect x="962" y="188" width="190" height="106" rx="8" fill="#111C33" stroke="#1E293B"/>
+    <text x="976" y="214" fill="#FDE68A" font-size="13.5" font-weight="700">Unitree R1-A7-D</text>
+    <text x="976" y="236" fill="#CBD5E1" font-size="11.5">Wheeled Dual-Arm</text>
+    <text x="976" y="256" fill="#94A3B8" font-size="11">50Hz CycloneDDS /lowcmd</text>
+    <text x="976" y="276" fill="#94A3B8" font-size="11">7-DOF URDF DLS IK / FK</text>
+  </g>
+
+  <!-- Flow connectors -->
+  <line x1="268" y1="180" x2="306" y2="180" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-teal)" marker-start="url(#arrow-teal)"/>
+  <line x1="628" y1="101" x2="666" y2="101" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="628" y1="180" x2="666" y2="180" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="628" y1="259" x2="666" y2="259" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="906" y1="121" x2="942" y2="121" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="906" y1="241" x2="942" y2="241" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>
