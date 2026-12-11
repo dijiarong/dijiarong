@@ -50,18 +50,61 @@
 
 ---
 
-## 02 · 茶水间透明矿泉水瓶开集检测与防撞抓取
+## 02 · AS2 + Piper-L 茶水间自主取矿泉水与下拉松爪交付（99 秒一镜到底）
 
-> **场景难点**：全透明 PET 水瓶在结构光相机下存在大面积深度空洞与折射，且货架 3×4 密集紧挨，普通抓取极易碰倒邻瓶。
+> **自然语言指令**：“去茶水间帮我拿瓶矿泉水回来。”
 
-- **开集零样本检测**：Thor GPU 常驻 **Grounded-SAM2** 单帧 `1.02s` 检出密集立式水瓶，前排掩码精度 **`IoU = 0.969`**；
-- **不透明区域深度建模**：优先采样白色瓶盖/标签区深度并按瓶身半径反推轴心，配合前排无遮挡选瓶、`52mm` 瘦身夹爪开度与 `13cm` 垂直抬升避免扫倒邻瓶。
+| 维度 | 实测配置与表现 |
+| :--- | :--- |
+| **硬件平台** | Unitree AS2 四足底盘 + AgileX Piper-L 六轴臂 + Jetson AGX Thor + 双目深度（头部 D455 + 腕部 D435i） |
+| **任务链路** | `NavToPose` → `ApproachTable` → `PickBottle` → `ReturnToStart` → `Pull-to-Release`（确定性 Mission 状态机） |
+| **端到端耗时** | **98.7 秒一镜到底**（全部 5 个阶段一次通过 `attempt_1`，全程无人工干预） |
+| **关键突破** | 常驻 Grounded-SAM2 透明水瓶分割（前排 **`IoU = 0.969`**）· 瓶盖居中无偏抓取与垂直拔升 · 碰撞安全退让返航 · 无外置力传感器下拉松爪 |
+
+<table>
+<tr>
+<td width="50%" align="center">
+<a href="../assets/as2-pantry-water-demo.mp4"><img src="../assets/as2-pantry-nav.gif" width="100%" alt="实机片段：AS2 穿走廊自主导航前往茶水间" /></a><br />
+<b>01 / 自主跨房前往茶水间（NavToPose）</b><br />
+<sub>基于 3D 点云定位与 Nav2 规划，从办公室出发稳健穿过走廊抵达茶水间。</sub>
+</td>
+<td width="50%" align="center">
+<a href="../assets/as2-pantry-water-demo.mp4"><img src="../assets/as2-pantry-approach.gif" width="100%" alt="实机片段：AS2 安全逼近茶水间桌沿并抬臂观察" /></a><br />
+<b>02 / 桌沿安全逼近与抬臂观测（ApproachTable）</b><br />
+<sub>结合深度安全余量精确停靠至桌沿作业距离，抬起腕部相机锁定货架密集水瓶。</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<a href="../assets/as2-pantry-water-demo.mp4"><img src="../assets/as2-pantry-grasp.gif" width="100%" alt="实机片段：AS2 居中夹紧密集透明水瓶瓶盖并垂直拔升" /></a><br />
+<b>03 / 透明瓶盖居中抓取与垂直拔升（PickBottle）</b><br />
+<sub>瓶盖高可见度深度建模 + 零横向偏置精对准，夹稳后垂直抬升不碰倒邻瓶。</sub>
+</td>
+<td width="50%" align="center">
+<a href="../assets/as2-pantry-water-demo.mp4"><img src="../assets/as2-pantry-handover.gif" width="100%" alt="实机片段：AS2 返回出发点后通过轻拉水瓶自动松爪交付" /></a><br />
+<b>04 / 持瓶返航与下拉感知自动松爪（Handover）</b><br />
+<sub>自主绕行返回出发点；递交阶段仅需轻握瓶身下拉一下，关节力矩异常监测自动松爪。</sub>
+</td>
+</tr>
+</table>
+
+<p align="center">
+<a href="../assets/as2-pantry-water-demo.mp4"><b>▶ 观看完整实机视频（99 秒一镜到底 · 720p H.264 · 双视角 + 状态机面板）</b></a>
+</p>
+
+<details>
+<summary><b>展开透明水瓶 Grounded-SAM2 零样本分割实测图（前排 IoU = 0.969）</b></summary>
+<br />
+
+> **场景难点**：全透明 PET 水瓶在结构光相机下存在大面积深度空洞与折射，且货架 3×4 密集紧挨，普通抓取极易碰倒邻瓶。通过 Thor GPU 常驻 **Grounded-SAM2**（单帧 `1.02s`）配合不透明白色瓶盖深度建模、前排无遮挡选瓶与垂直抬升，实现密集阵列零倒瓶稳定抓取。
 
 <div align="center">
   <img src="../assets/transparent_bottle_sam2.png" alt="Grounded-SAM2 Transparent Water Bottle Detection" width="76%" />
   <br />
   <sub>Grounded-SAM2 在真实茶水间密集透明水瓶场景下的零样本检测分割效果（前排 IoU = 0.969）</sub>
 </div>
+
+</details>
 
 <p align="right"><a href="./aetherbot-grasp.md">查看抓取算法与规划详解 →</a></p>
 

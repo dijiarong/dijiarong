@@ -49,7 +49,7 @@
 | 实机演示 | 核心链路与实测表现 | 入口 |
 | :--- | :--- | :---: |
 | **AS2 跨房间移动操作递物** | “把充电器给书房的迪迦”：`PickObject → NavToPose → LocatePerson → Handover`，**52 秒一镜到底**（含双相机 + 状态机完整视频） | [**进入观看 →**](./projects/real-world-demos.md#01--as2--piper-l-跨房间移动操作递物52-秒一镜到底) |
-| **茶水间密集透明水瓶抓取** | 常驻 Grounded-SAM2 零样本分割（前排 **`IoU = 0.969`**，单帧 `1.02s`）+ 瓶盖深度建模防撞抓起 | [**查看实测 →**](./projects/real-world-demos.md#02--茶水间透明矿泉水瓶开集检测与防撞抓取) |
+| **AS2 茶水间取矿泉水与下拉交付** | “去茶水间帮我拿瓶矿泉水回来”：`Nav → Approach → PickBottle → Return → Pull-to-Release`，**99 秒一镜到底**（5 阶段一次通过） | [**进入观看 →**](./projects/real-world-demos.md#02--as2--piper-l-茶水间自主取矿泉水与下拉松爪交付99-秒一镜到底) |
 | **外卖核单 · 门控续航 · 双臂遥操** | `ShelfBagMemory` 最小停靠 + PP-OCRv6 (`95.9%`) · `1Hz` Costmap 门洞监测 · `50Hz` R1 双臂控制 | [**全部演示 →**](./projects/real-world-demos.md) |
 
 ---
